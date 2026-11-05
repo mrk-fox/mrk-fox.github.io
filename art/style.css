@@ -1,0 +1,171 @@
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --ink-dim: rgba(0, 0, 0, 0.25);
+  --accent: #000000;
+  --line-height: 40vh;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  overflow-x: hidden;
+}
+
+/* ---------- Fortschritt & Mittelachse ---------- */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.axis {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.1) 70%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+  position: relative;
+  background: var(--bg);
+}
+
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1.5rem;
+}
+
+.intro h1 {
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.author {
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink-dim);
+  margin: 1.2rem 0 0;
+}
+
+
+/* ---------- Verse ---------- */
+
+.verse {
+  height: var(--line-height);
+  display: flex;
+  align-items: center;
+  padding: 0 7vw;
+}
+.verse.left { justify-content: flex-start; }
+.verse.right { justify-content: flex-end; text-align: right; }
+
+.line {
+  max-width: 42vw;
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.8rem);
+  line-height: 1.25;
+  color: var(--ink-dim);
+  transition: color 0.6s ease;
+  position: relative;
+}
+
+
+/* Wörter erscheinen nacheinander – wie gesprochen */
+.word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(6px);
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i) * 110ms);
+}
+.verse.left .word { transform: translateX(-1.2em); }
+.verse.right .word { transform: translateX(1.2em); }
+
+.verse.visible .word {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+.verse.active .line { color: var(--ink); }
+
+/* Strophenwechsel */
+.stanza-break {
+  height: 26vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0.8em;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.stanza-break.visible { opacity: 0.6; }
+
+/* ---------- Outro ---------- */
+
+.outro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(to bottom, transparent, var(--bg) 40%);
+}
+.ornament { color: var(--accent); font-size: 2rem; margin: 0; }
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 700px) {
+  :root { --line-height: 34vh; }
+  .verse { padding: 0 16px; }
+  .line { max-width: 88vw; font-size: 1.5rem; }
+  .axis { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word { transition: opacity 0.3s ease; transform: none !important; filter: none !important; }
+}
