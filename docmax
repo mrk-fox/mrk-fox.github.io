@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DoctorMax</title>
+</head>
+<body>
+  <h1>DoctorMax-Tools</h1>
+  <p>DoctorMax ist eine private Anwendung zur Verwaltung meines eigenen Gmail-Kontos.
+  Sie dient dazu, E-Mails zu lesen und zu organisieren.</p>
+  <p>Die Anwendung ist nicht für die Öffentlichkeit bestimmt und wird weder verkauft noch kommerziell genutzt.</p>
+  <p><a href="datenschutz.html">Datenschutzerklärung</a></p>
+  <p>Kontakt: deine@gmail.com</p>
+</body>
+</html>
